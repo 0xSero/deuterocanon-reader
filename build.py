@@ -202,6 +202,13 @@ def parse_book(path):
         if tok[0] == "t":
             if sink is not None:
                 sink.append(tok[1])
+            elif kind and tok[1].strip():
+                # a line that carries no verse marker of its own: poetry
+                # continuation (\q2 and friends) or an unnumbered prose line
+                sink = [tok[1]]
+                if kind == "p":
+                    sink_brk = para_break
+                    para_break = False
             i += 1
             continue
         name, star = tok[1], tok[2]

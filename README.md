@@ -25,8 +25,8 @@ Testament — starting with **Sirach**, the book behind
 
 ## Files
 
-- `deuterocanon-phone.pdf` — 683 pages, page size **106 × 188 mm**, 14 pt type.
-- `deuterocanon-phone-large.pdf` — 804 pages, page size **112 × 198 mm**,
+- `deuterocanon-phone.pdf` — 877 pages, page size **106 × 188 mm**, 14 pt type.
+- `deuterocanon-phone-large.pdf` — 1036 pages, page size **112 × 198 mm**,
   16.5 pt type, if 14 pt is still too small on your phone.
 
 Both have one chapter per page start, a PDF outline (books → chapters), and a
