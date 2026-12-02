@@ -469,14 +469,14 @@ FRONT = """
   books in full. Verse numbers match the ones you are used to, so a reference
   from your tracker still lands in the right place.</p>
   <h2 class="frontsub">How to read it on a phone</h2>
-  <p>The page is set to 106&nbsp;&times;&nbsp;188&nbsp;mm so one page fills a phone
-  screen without zooming, at 14&nbsp;point type. Every chapter starts on a fresh
+  <p>The page is set to @MMW@&nbsp;&times;&nbsp;@MMH@&nbsp;mm so one page fills a phone
+  screen without zooming, at @PTPT@&nbsp;point type. Every chapter starts on a fresh
   page. Tap the page for the outline: books at the top level, chapters beneath,
   so you can jump straight to Sirach&nbsp;24 or 2&nbsp;Maccabees&nbsp;7. The
   number on the left of each verse is the verse number; poem lines are indented
   as the Hebrew poetry is laid out.</p>
   <p class="frontfoot">Text: World English Bible, Catholic Edition &middot;
-  public domain. Typeset for a 106&nbsp;&times;&nbsp;188&nbsp;mm page.</p>
+  public domain. Typeset for a @MMW@&nbsp;&times;&nbsp;@MMH@&nbsp;mm page.</p>
 </section>
 """
 
@@ -489,7 +489,7 @@ TOC_HTML = """
 
 PRINT_CSS = """
 @page {
-  size: 106mm 188mm;
+  size: @PAGEW@ @PAGEH@;
   margin: 11mm 9mm 12mm 9mm;
   @top-center {
     content: string(runhead);
@@ -508,12 +508,12 @@ PRINT_CSS = """
 @page toc   { @top-center { content: none } }
 
 html { font-family: "Bitstream Charter", "Liberation Serif", serif; }
-body { margin: 0; font-size: 14pt; line-height: 1.46; color: #1b1917;
+body { margin: 0; font-size: @BODYPT@; line-height: 1.46; color: #1b1917;
        text-align: justify; hyphens: auto; }
 h1, h2, h3 { font-weight: 700; text-align: left; hyphens: none; }
 
 /* ---------- cover ---------- */
-.cover { page: cover; break-after: page; height: 188mm; width: 106mm;
+.cover { page: cover; break-after: page; height: @PAGEH@; width: @PAGEW@;
          background: #fbf7f1; }
 .coverinner { padding: 22mm 12mm 0 12mm; text-align: center; }
 .coverrule { height: 2.2pt; background: #7b2d26; width: 34mm; margin: 0 auto 10mm; }
@@ -677,7 +677,23 @@ a { color: inherit; }
 """
 
 
-def main():
+PRESETS = {
+    # name: (page width, page height, body point size, pdf filename)
+    "standard": ("106mm", "188mm", "14pt", "deuterocanon-phone.pdf"),
+    "large":    ("112mm", "198mm", "16.5pt", "deuterocanon-phone-large.pdf"),
+}
+
+
+def fill(template, w, h, pt):
+    return (template.replace("@PAGEW@", w).replace("@PAGEH@", h)
+                    .replace("@BODYPT@", pt)
+                    .replace("@MMW@", w.replace("mm", ""))
+                    .replace("@MMH@", h.replace("mm", ""))
+                    .replace("@PTPT@", pt.replace("pt", "")))
+
+
+def main(preset="standard"):
+    w, h, pt, pdfname = PRESETS[preset]
     body, toc = build_html()
     # table of contents: one row per book, with its section count
     items = []
@@ -692,18 +708,20 @@ def main():
            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
            "<style>%s</style></head>\n<body>\n%s\n%s\n%s\n%s\n</body></html>\n")
 
-    (ROOT / "deuterocanon.html").write_text(
-        doc % (PRINT_CSS, COVER, FRONT, toc_html, body), encoding="utf-8")
-    web = doc % (WEB_CSS, COVER, FRONT, toc_html, body)
+    front = fill(FRONT, w, h, pt)
+    print_html = doc % (fill(PRINT_CSS, w, h, pt), COVER, front, toc_html, body)
+
+    (ROOT / "deuterocanon.html").write_text(print_html, encoding="utf-8")
+    web = doc % (WEB_CSS, COVER, front, toc_html, body)
     web = web.replace("</body>", '<a class="top" href="#top">&uarr; top</a></body>')
     web = web.replace("<body>", '<body id="top">')
     (ROOT / "index.html").write_text(web, encoding="utf-8")
 
     from weasyprint import HTML
-    HTML(filename=str(ROOT / "deuterocanon.html")).write_pdf(
-        str(ROOT / "deuterocanon-phone.pdf"))
-    print("wrote deuterocanon-phone.pdf, deuterocanon.html, index.html")
+    HTML(string=print_html, base_url=str(ROOT)).write_pdf(str(ROOT / pdfname))
+    print("wrote %s (page %s x %s, %s), deuterocanon.html, index.html"
+          % (pdfname, w, h, pt))
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "standard")

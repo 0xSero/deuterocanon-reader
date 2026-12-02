@@ -17,11 +17,21 @@ Testament — starting with **Sirach**, the book behind
 | 8 | 2 Maccabees | 15 |
 | 9 | Daniel (Greek): the Song of the Three, Susanna, Bel and the Dragon | 3 |
 
+## Read it
+
+| | URL |
+|---|---|
+| Web edition (GitHub Pages) | https://0xsero.github.io/deuterocanon-reader/ |
+
 ## Files
 
-- `deuterocanon-phone.pdf` — 683 pages, page size **106 × 188 mm**, 14 pt type,
-  one chapter per page start, PDF outline (books → chapters), contents page with
-  page numbers. Designed so a single page fills a phone screen with no zooming.
+- `deuterocanon-phone.pdf` — 683 pages, page size **106 × 188 mm**, 14 pt type.
+- `deuterocanon-phone-large.pdf` — 804 pages, page size **112 × 198 mm**,
+  16.5 pt type, if 14 pt is still too small on your phone.
+
+Both have one chapter per page start, a PDF outline (books → chapters), and a
+contents page with live page numbers. A single page fills a phone screen with no
+zooming.
 - `index.html` — the same text as a self-contained web page (light/dark, phone
   first). No build step, no dependencies.
 - `build.py` — USFM → HTML → PDF build (WeasyPrint).
@@ -51,7 +61,8 @@ python3 -m venv .venv
 .venv/bin/python build.py
 ```
 
-`build.py` writes `deuterocanon.html`, `index.html` and `deuterocanon-phone.pdf`.
+`build.py` writes `deuterocanon.html`, `index.html` and `deuterocanon-phone.pdf`;
+`build.py large` adds `deuterocanon-phone-large.pdf`.
 
 Note: WeasyPrint **68.0** is pinned on purpose. 70.0 has a line-breaking
 regression that occasionally strands a single short word on its own line
