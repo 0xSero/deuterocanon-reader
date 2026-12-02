@@ -1,7 +1,7 @@
 # The Books Your Tracker Leaves Out
 
-A phone-first reader (PDF + web) of the nine texts that a 66-book reading
-tracker has no slot for — the deuterocanonical books of the Catholic Old
+Everything in it is **English**. A phone-first reader (PDF + web) of the nine
+texts that a 66-book reading tracker has no slot for — the deuterocanonical books of the Catholic Old
 Testament — starting with **Sirach**, the book behind
 `catholic.org/bible/book.php?id=28`.
 
@@ -9,13 +9,13 @@ Testament — starting with **Sirach**, the book behind
 |---|------|----------|
 | 1 | Tobit | 14 |
 | 2 | Judith | 16 |
-| 3 | Esther (Greek, with the five additions in `[brackets]`) | 10 |
+| 3 | Esther, with the Additions (in `[brackets]`) | 10 |
 | 4 | Wisdom of Solomon | 19 |
 | 5 | Sirach / Ecclesiasticus | 51 |
 | 6 | Baruch, with the Letter of Jeremiah | 6 |
 | 7 | 1 Maccabees | 16 |
 | 8 | 2 Maccabees | 15 |
-| 9 | Daniel (Greek): the Song of the Three, Susanna, Bel and the Dragon | 3 |
+| 9 | Daniel, with the Additions: the Song of the Three, Susanna, Bel and the Dragon | 3 |
 
 ## Read it
 
@@ -52,6 +52,10 @@ https://ebible.org/Scriptures/eng-web-c_usfm.zip
 
 Footnotes from the WEB are kept at the end of each chapter as small notes, and
 are marked in the text with a dagger (†).
+
+Only the *labels* of the Esther and Daniel sections mention Greek: "the
+additions" are the passages that survive only in the Greek (Septuagint) text and
+not in the Hebrew. They are printed in English, like everything else here.
 
 ## Rebuilding
 

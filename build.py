@@ -26,11 +26,14 @@ BOOKS = [
     dict(code="JDT", file="42-JDT", slug="judith",
          runhead="Judith",
          blurb="A widow delivers her people by courage and cunning."),
-    dict(code="ESG", file="43-ESG", slug="esther-greek",
-         runhead="Esther (Greek)",
-         blurb="The Greek Esther. The deuterocanonical additions are printed "
-               "inside [square brackets]; the rest is the same story your "
-               "tracker already has, included so the additions read in context."),
+    dict(code="ESG", file="43-ESG", slug="esther",
+         title="Esther, with the Additions",
+         runhead="Esther",
+         subtitle="English text of the Greek version, which carries the five "
+                  "deuterocanonical additions",
+         blurb="The additions your tracker's Esther is missing are printed inside "
+               "[square brackets]; the rest of the story is included so they read "
+               "in context."),
     dict(code="WIS", file="45-WIS", slug="wisdom",
          runhead="Wisdom",
          blurb="The Wisdom of Solomon: immortality, the fate of the righteous, "
@@ -49,10 +52,12 @@ BOOKS = [
          runhead="2 Maccabees",
          blurb="The same struggle told as a moral history, with the martyrs of "
                "2 Maccabees 7 at its centre."),
-    dict(code="DAG", file="66-DAG", slug="daniel-greek",
-         runhead="Daniel (Greek)",
-         blurb="The deuterocanonical portions of Daniel, which your tracker's "
-               "Daniel does not contain.",
+    dict(code="DAG", file="66-DAG", slug="daniel",
+         title="Daniel, with the Additions",
+         runhead="Daniel",
+         subtitle="The deuterocanonical additions to Daniel, in English",
+         blurb="The portions of Daniel that the Hebrew text (and so your "
+               "tracker) does not contain.",
          # only these portions: the Song of the Three, Susanna, Bel and the Dragon
          portions=[
              dict(label="The Song of the Three Holy Children",
@@ -396,7 +401,7 @@ def build_html():
         body.append('<div class="bookpage">')
         body.append('<div class="bookkicker">Book %d of %d</div>' % (bi, len(BOOKS)))
         body.append('<h1 class="booktitle">%s</h1>' % html.escape(title))
-        for s in meta["subtitles"]:
+        for s in ([b["subtitle"]] if b.get("subtitle") else meta["subtitles"]):
             body.append('<p class="booksub">%s</p>' % html.escape(s))
         if b.get("blurb"):
             body.append('<p class="bookblurb">%s</p>' % html.escape(b["blurb"]))
@@ -438,15 +443,16 @@ COVER = """
   <div class="coverinner">
     <div class="coverrule"></div>
     <h1 class="covertitle">The Books<br>Your Tracker<br>Leaves Out</h1>
-    <p class="coversub">The deuterocanonical books of the Catholic Old Testament</p>
+    <p class="coversub">The deuterocanonical books of the Catholic Old
+    Testament, in modern English</p>
     <div class="coverrule"></div>
     <ol class="coverlist">
-      <li>Tobit</li><li>Judith</li><li>Esther (Greek)</li>
+      <li>Tobit</li><li>Judith</li><li>Esther, with the Additions</li>
       <li>Wisdom</li><li>Sirach</li><li>Baruch</li>
       <li>1 Maccabees</li><li>2 Maccabees</li>
-      <li>Daniel (Greek)</li>
+      <li>Daniel, with the Additions</li>
     </ol>
-    <p class="coverfoot">World English Bible, Catholic Edition<br>Public domain</p>
+    <p class="coverfoot">World English Bible, Catholic Edition<br>English &middot; public domain</p>
   </div>
 </section>
 """
@@ -456,16 +462,20 @@ FRONT = """
   <h1 class="fronttitle">Why this book</h1>
   <p>Your reading tracker counts 66 books. The Catholic Old Testament has 46, not
   39, so nine texts sit outside the tracker entirely &mdash; and they are the ones
-  this volume collects:</p>
+  this volume collects. <b>All of it is in English.</b></p>
   <ul class="plainlist">
     <li><b>Tobit</b>, <b>Judith</b>, <b>Wisdom</b>, <b>Sirach</b> (Ecclesiasticus),
         <b>Baruch</b> with the Letter of Jeremiah, <b>1&nbsp;Maccabees</b>,
         <b>2&nbsp;Maccabees</b>;</li>
-    <li>the Greek <b>Esther</b> with its five additions (marked here in
-        [square brackets]);</li>
-    <li>the Greek portions of <b>Daniel</b>: the Song of the Three, Susanna, and
-        Bel and the Dragon.</li>
+    <li><b>Esther, with the Additions</b> &mdash; the five passages of Esther that
+        survive only in Greek, marked here in [square brackets];</li>
+    <li><b>Daniel, with the Additions</b> &mdash; the Song of the Three, Susanna,
+        and Bel and the Dragon.</li>
   </ul>
+  <p>A word on the labels, since they can mislead: &ldquo;the additions&rdquo; are
+  the passages that exist only in the ancient Greek translation (the Septuagint)
+  and not in the Hebrew &mdash; they are printed here in English, like everything
+  else. Nothing in this book is in Greek.</p>
   <p>The link you followed, <i>catholic.org/bible/book&nbsp;28</i>, is
   <b>Sirach</b> &mdash; the longest book of the nine, and the fifth section here.</p>
   <h2 class="frontsub">About the text</h2>
